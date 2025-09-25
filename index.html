@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam Digital Pink</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffd6eb, #ffeef8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .clock {
+      background: #fff;
+      padding: 40px 60px;
+      border-radius: 25px;
+      box-shadow: 0 10px 25px rgba(255, 111, 163, 0.2);
+      text-align: center;
+      border: 3px solid #ff6fa3;
+      transition: transform 0.3s ease;
+    }
+
+    .clock:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(255, 111, 163, 0.3);
+    }
+
+    .time {
+      font-size: 60px;
+      font-weight: 700;
+      color: #ff6fa3;
+      letter-spacing: 3px;
+    }
+
+    .date {
+      margin-top: 10px;
+      font-size: 18px;
+      color: #70425d;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock">
+    <div class="time" id="time">00:00:00</div>
+    <div class="date" id="date">Senin, 1 Januari 2025</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      let h = now.getHours().toString().padStart(2, "0");
+      let m = now.getMinutes().toString().padStart(2, "0");
+      let s = now.getSeconds().toString().padStart(2, "0");
+
+      const days = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+      const months = ["Januari","Februari","Maret","April","Mei","Juni","Juli",
+                      "Agustus","September","Oktober","November","Desember"];
+
+      let day = days[now.getDay()];
+      let date = now.getDate();
+      let month = months[now.getMonth()];
+      let year = now.getFullYear();
+
+      document.getElementById("time").textContent = `${h}:${m}:${s}`;
+      document.getElementById("date").textContent = `${day}, ${date} ${month} ${year}`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
